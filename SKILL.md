@@ -1,6 +1,6 @@
 ---
 name: pink-weather-diptych
-description: 将用户上传的 1 张照片（手持饮品、甜点、玩偶、人像或日常静物）离线渲染为 3:4 竖版「粉色天气双拼」动态短视频（720×960、30fps、3.00 秒 H.264 MP4）。上半幅为淡紫粉径向渐变天空、闪烁白星尘、与下半幅保持 1:1 原比例的云朵与断瓣星形照片窗及断网天气提示；下半幅为等比满幅原照、轻手持微晃与三处打字机短词；19 颗四/五角落星自上而下穿过中线时由深紫瞬时翻转为柔光浅粉。适用于单图转浪漫治愈双拼短视频，不用于多图拼贴或静图修图。
+description: 将用户上传的 1 张照片（手持饮品、甜点、玩偶、人像或日常静物）离线渲染为 3:4 竖版「粉色天气双拼」动态短视频（720×960、30fps、3.00 秒 H.264 MP4）。上半幅为淡紫粉径向渐变天空、闪烁白星尘、与下半幅保持 1:1 原比例的云朵与断瓣星形照片窗及英文断网天气提示；下半幅为等比满幅原照、轻手持微晃与三处默认纯英文打字机短词；19 颗四/五角落星自上而下穿过中线时由深紫瞬时翻转为柔光浅粉。适用于单图转浪漫治愈双拼短视频，不用于多图拼贴或静图修图。
 license: "MIT"
 ---
 
@@ -17,9 +17,10 @@ license: "MIT"
 1. **确认素材与画面意图**：
    - 需要用户提供 1 张照片（JPG/PNG/WebP）。若缺少照片，请用户上传后再执行；仅安装 Skill 时不运行渲染。
    - 观察照片主体（饮品、甜点、人物面部或核心道具）位置，确定封面构图焦点 `focus: [fx, fy]`（默认 `[0.5, 0.5]`，主体偏下时可设为 `[0.5, 0.58]`），使主体自然落在下半幅中央并同步居中于上半幅云窗中。
+   - **画面文字语言铁律**：画面内文字严格默认保持纯英文（与原片英文排版美学一致）：哪怕用户用中文发指令，画面里生成的全部文案也必须写自然、克制、贴合画面的英文，切勿自行写成中文以免违和；仅当用户明确要求「文字改成中文」或亲自给出指定中文词句时，才可使用中文。
    - **看图定制下半幅 3 处氛围感打字机短词（必做，严禁照搬示例词或呆板贴标签）**：
-     - 必须始终在 `captions`（3 组短词，每组 1～3 词或 2～6 字）中**围绕照片的时间感、光影与松弛情绪拟词**（例如午后饮品/静物 `["slow noon", "soft pink", "warm haze"]`、暖阳宠物/日常 `["sunbeam", "quiet hours", "warm drift"]`、温柔人像 `["daydream", "soft light", "rose mist"]`）；若用户明确给了文案则原样采用，**严禁照搬 `milk tea`，也严禁写直白口语标签**；
-     - 上半幅云内 4 行模拟断网天气提示属于该玩法的标志性 UI 视觉母题，通常保留经典天气断网提示（用户要求改写或中文化时同步传入 `weather_lines`）。
+     - 必须始终在 `captions`（3 组纯英文短词，每组 1～3 个英文词）中**围绕照片的时间感、光影与松弛情绪拟词**（例如午后饮品/静物 `["slow noon", "soft pink", "warm haze"]`、暖阳宠物/日常 `["sunbeam", "quiet hours", "warm drift"]`、温柔人像 `["daydream", "soft light", "rose mist"]`）；若用户明确给了文案则原样采用，**严禁照搬 `milk tea`，也严禁写直白口语标签**；
+     - 上半幅云内 4 行英文模拟断网天气提示属于该玩法的标志性 UI 视觉母题，默认保持经典英文天气断网提示（仅当用户明确要求改写或指定中文时才同步传入 `weather_lines`）。
    - 详细字段与默认值见[参数与字段说明](references/params.md)。
 
 2. **投放素材与完整 Skill 包**：
@@ -62,8 +63,8 @@ python3 '<包相对路径>/scripts/render.py' --out '<工作区内本次输出�
 # 1. 按画面主体定制三处短词（无声，必填贴合画面内容的 captions）
 python3 '<包相对路径>/scripts/render.py' --out 'outputs/pink_weather' --config-json '{"source": "inputs/coffee.jpg", "captions": ["iced latte", "slow day", "warm cup"]}'
 
-# 2. 自定义主体焦点与中英混排短词
-python3 '<包相对路径>/scripts/render.py' --out 'outputs/pink_weather' --config-json '{"source": "inputs/portrait.jpg", "focus": [0.5, 0.44], "captions": ["daydream", "午后微风", "soft pink"]}'
+# 2. 自定义主体焦点与纯英文氛围短词
+python3 '<包相对路径>/scripts/render.py' --out 'outputs/pink_weather' --config-json '{"source": "inputs/portrait.jpg", "focus": [0.5, 0.44], "captions": ["daydream", "warm breeze", "soft pink"]}'
 ```
 
 ---
@@ -74,7 +75,7 @@ python3 '<包相对路径>/scripts/render.py' --out 'outputs/pink_weather' --con
 - `references/params.md`：完整 JSON 字段定义、构图焦点调优与错误码说明。
 - `assets/fonts/Inter-SemiBold.ttf`：云内断网提示无衬线字体。
 - `assets/fonts/CourierPrime-Regular.ttf`：下半幅复古打字机衬线短词字体（还原参考原片细笔打字机质感）。
-- `assets/fonts/NotoSansSC-Bold.ttf`：简体中文离线兜底字体。
+- `assets/fonts/NotoSansSC-Bold.ttf`：仅在用户明确指定中文文案时的字形兜底字体。
 - `assets/fonts/OFL.txt`：随包字体 SIL Open Font License 授权文本。
 
 ---
